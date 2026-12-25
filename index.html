@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBSE Best of 5 Percentage Calculator (Class 9 & 10)</title>
+  <meta name="description" content="Free online CBSE Best of 5 percentage calculator for Class 9 and Class 10 students. Enter your marks to get your exact percentage instantly.">
+  
+  <!-- PASTE GOOGLE SEARCH CONSOLE VERIFICATION TAG RIGHT BELOW THIS LINE -->
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      max-width: 420px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 22px;
+      text-align: center;
+      color: #1a73e8;
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #1557b0;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e8f0fe;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1a73e8;
+      display: none;
+    }
+    .seo-text {
+      max-width: 420px;
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>CBSE Best of 5 Calculator</h1>
+    <p class="subtitle">Enter your marks out of 100 for each subject</p>
+
+    <div class="input-group">
+      <label>English (Mandatory)</label>
+      <input type="number" id="sub1" placeholder="e.g. 88" min="0" max="100">
+    </div>
+    <div class="input-group">
+      <label>Hindi / Punjabi (Second Language)</label>
+      <input type="number" id="sub2" placeholder="e.g. 92" min="0" max="100">
+    </div>
+    <div class="input-group">
+      <label>Mathematics</label>
+      <input type="number" id="sub3" placeholder="e.g. 85" min="0" max="100">
+    </div>
+    <div class="input-group">
+      <label>Science</label>
+      <input type="number" id="sub4" placeholder="e.g. 90" min="0" max="100">
+    </div>
+    <div class="input-group">
+      <label>Social Science</label>
+      <input type="number" id="sub5" placeholder="e.g. 84" min="0" max="100">
+    </div>
+    <div class="input-group">
+      <label>6th Subject (IT / AI - Optional)</label>
+      <input type="number" id="sub6" placeholder="Leave blank if none" min="0" max="100">
+    </div>
+
+    <button onclick="calculatePercentage()">Calculate Percentage</button>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <div class="seo-text">
+    <h2>How CBSE Best of 5 Rule Works</h2>
+    <p>Under the CBSE Best of 5 rule for Class 9 and Class 10, your percentage is calculated using English plus your top 4 highest-scoring subjects. If you took an additional 6th subject like Information Technology (IT) or Artificial Intelligence (AI), it can replace your lowest-scoring main subject (except English).</p>
+  </div>
+
+  <script>
+    function calculatePercentage() {
+      let eng = parseFloat(document.getElementById('sub1').value);
+      let s2 = parseFloat(document.getElementById('sub2').value);
+      let s3 = parseFloat(document.getElementById('sub3').value);
+      let s4 = parseFloat(document.getElementById('sub4').value);
+      let s5 = parseFloat(document.getElementById('sub5').value);
+      let s6Input = document.getElementById('sub6').value;
+
+      if (isNaN(eng) || isNaN(s2) || isNaN(s3) || isNaN(s4) || isNaN(s5)) {
+        alert("Please enter marks for all 5 main subjects.");
+        return;
+      }
+
+      let otherSubjects = [s2, s3, s4, s5];
+      if (s6Input !== "" && !isNaN(parseFloat(s6Input))) {
+        otherSubjects.push(parseFloat(s6Input));
+      }
+
+      otherSubjects.sort((a, b) => b - a);
+      let topFour = otherSubjects.slice(0, 4);
+      let total = eng + topFour.reduce((a, b) => a + b, 0);
+      let percentage = (total / 500) * 100;
+
+      let resultBox = document.getElementById('resultBox');
+      resultBox.style.display = "block";
+      resultBox.innerHTML = "Best of 5 Total: " + total + " / 500<br>Percentage: " + percentage.toFixed(2) + "%";
+    }
+  </script>
+
+</body>
+</html>
